@@ -1,0 +1,6 @@
+{
+  "name": "Miqyas — Smart Exam Simulator & AI Analytics",
+  "description": "University exam simulator powered by AI PDF extraction, instant MCQ & True/False grading, Arabic RTL support, and cohort analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

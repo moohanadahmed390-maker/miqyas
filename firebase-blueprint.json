@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Grants professor/admin privileges to a verified user UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160, "description": "Professor email address." },
+        "displayName": { "type": "string", "maxLength": 120, "description": "Professor display name." },
+        "grantedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "UID of admin who granted access." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when granted." }
+      },
+      "required": ["email", "displayName", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private academic profile for a student or professor (contains PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Firebase Auth UID." },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120, "description": "Full academic name." },
+        "universityId": { "type": "string", "minLength": 2, "maxLength": 40, "description": "University ID or student code." },
+        "academicGroup": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Year, section, or academic group." },
+        "email": { "type": "string", "format": "email", "maxLength": 160, "description": "Verified account email." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "universityId", "academicGroup", "email", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "An exam generated from a lecture/section PDF or configured by a professor.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "courseName": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "sectionTitle": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "language": { "type": "string", "enum": ["ar", "en"] },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "durationMinutes": { "type": "integer", "description": "1 to 240 minutes." },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "questionCount": { "type": "integer", "description": "1 to 100 questions." },
+        "mcqRatio": { "type": "integer", "description": "Percentage of MCQ questions (0 to 100)." },
+        "topics": { "type": "array", "description": "Up to 30 lecture topics." },
+        "sourceFileName": { "type": "string", "maxLength": 255 },
+        "sourceSummary": { "type": "string", "maxLength": 3000 },
+        "isDemo": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "courseName", "sectionTitle", "language", "difficulty",
+        "durationMinutes", "status", "questionCount", "mcqRatio",
+        "topics", "sourceFileName", "sourceSummary", "isDemo",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Strict MCQ (4 options) or True/False (2 options) question in an exam subcollection.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "integer" },
+        "type": { "type": "string", "enum": ["mcq", "true_false"] },
+        "prompt": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "options": { "type": "array", "description": "Exactly 4 strings for mcq, 2 strings for true_false." },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "examId", "order", "type", "prompt", "options", "correctIndex",
+        "explanation", "topic", "difficulty", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Attempt": {
+      "title": "Attempt",
+      "description": "A graded student exam submission with per-question results and AI topic breakdown.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTitle": { "type": "string", "maxLength": 200 },
+        "courseName": { "type": "string", "maxLength": 150 },
+        "sectionTitle": { "type": "string", "maxLength": 150 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "universityId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "academicGroup": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "answers": { "type": "array", "description": "Up to 100 per-question answer objects." },
+        "score": { "type": "integer", "description": "0 to 100 percentage score." },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "timeSpentSeconds": { "type": "integer" },
+        "masteredTopics": { "type": "array", "description": "Up to 30 topic strings." },
+        "reviewTopics": { "type": "array", "description": "Up to 30 topic strings." },
+        "aiFeedback": { "type": "string", "maxLength": 2500 },
+        "isDemo": { "type": "boolean" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "examId", "examTitle", "courseName", "sectionTitle", "userId",
+        "studentName", "universityId", "academicGroup", "answers",
+        "score", "correctCount", "totalQuestions", "passed",
+        "timeSpentSeconds", "masteredTopics", "reviewTopics",
+        "aiFeedback", "isDemo", "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Allowlist of professor/admin UIDs managed only by existing admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student and professor academic profiles (PII isolated to owner and admin)."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Exam metadata records; students may list only published exams."
+    },
+    "/exams/{examId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Strictly MCQ (4 choices) and True/False (2 choices) questions linked to parent exam."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/Attempt" },
+      "description": "Graded student exam attempts; students read/list only their own, admins read all."
+    }
+  }
+}

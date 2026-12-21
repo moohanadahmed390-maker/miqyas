@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-arabic: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-latin: "Plus Jakarta Sans", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono-num: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F6F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF2F7;
+  --color-border-hairline: #E2E6EE;
+  --color-border-strong: #CBD3E1;
+  --color-navy: #1E3A5F;
+  --color-navy-hover: #152B47;
+  --color-navy-soft: #EBF1F8;
+  --color-on-navy: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-emerald-brand: #059669;
+  --color-emerald-hover: #047857;
+  --color-emerald-soft: #ECFDF5;
+  --color-emerald-border: #A7F3D0;
+  --color-emerald-ink: #065F46;
+  --color-crimson-brand: #B91C1C;
+  --color-crimson-soft: #FEF2F2;
+  --color-crimson-border: #FECACA;
+  --color-crimson-ink: #991B1B;
+  --color-amber-brand: #B45309;
+  --color-amber-accent: #D97706;
+  --color-amber-soft: #FFFBEB;
+  --color-amber-border: #FDE68A;
+  --color-amber-ink: #92400E;
+  --color-header-bg: #FFFFFF;
+  --color-header-text: #1E3A5F;
+  --color-header-link: #475569;
+  --color-header-link-active: #1E3A5F;
+  --color-header-border: #E2E6EE;
+  --color-header-btn-bg: #EEF2F7;
+  --color-header-btn-hover: #E2E6EE;
+  --color-header-btn-text: #1E3A5F;
+}
+
+/* 1. Classic Academic (Default) */
+:root,
+[data-theme="classic"] {
+  color-scheme: light;
+  --color-canvas: #F6F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EEF2F7;
+  --color-border-hairline: #E2E6EE;
+  --color-border-strong: #CBD3E1;
+  --color-navy: #1E3A5F;
+  --color-navy-hover: #152B47;
+  --color-navy-soft: #EBF1F8;
+  --color-on-navy: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-emerald-brand: #059669;
+  --color-emerald-hover: #047857;
+  --color-emerald-soft: #ECFDF5;
+  --color-emerald-border: #A7F3D0;
+  --color-emerald-ink: #065F46;
+  --color-crimson-brand: #B91C1C;
+  --color-crimson-soft: #FEF2F2;
+  --color-crimson-border: #FECACA;
+  --color-crimson-ink: #991B1B;
+  --color-amber-brand: #B45309;
+  --color-amber-accent: #D97706;
+  --color-amber-soft: #FFFBEB;
+  --color-amber-border: #FDE68A;
+  --color-amber-ink: #92400E;
+  --color-header-bg: #FFFFFF;
+  --color-header-text: #1E3A5F;
+  --color-header-link: #475569;
+  --color-header-link-active: #1E3A5F;
+  --color-header-border: #E2E6EE;
+  --color-header-btn-bg: #EEF2F7;
+  --color-header-btn-hover: #E2E6EE;
+  --color-header-btn-text: #1E3A5F;
+}
+
+/* 2. Royal Cobalt & Emerald */
+[data-theme="cobalt_emerald"] {
+  color-scheme: light;
+  --color-canvas: #F1F6FF;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E6EFFD;
+  --color-border-hairline: #D6E2F5;
+  --color-border-strong: #B8CCEC;
+  --color-navy: #1D4ED8;
+  --color-navy-hover: #1E40AF;
+  --color-navy-soft: #DBEAFE;
+  --color-on-navy: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #52637C;
+  --color-emerald-brand: #059669;
+  --color-emerald-hover: #047857;
+  --color-emerald-soft: #ECFDF5;
+  --color-emerald-border: #6EE7B7;
+  --color-emerald-ink: #065F46;
+  --color-crimson-brand: #DC2626;
+  --color-crimson-soft: #FEF2F2;
+  --color-crimson-border: #FECACA;
+  --color-crimson-ink: #991B1B;
+  --color-amber-brand: #B45309;
+  --color-amber-accent: #D97706;
+  --color-amber-soft: #FFFBEB;
+  --color-amber-border: #FCD34D;
+  --color-amber-ink: #92400E;
+  --color-header-bg: #1D4ED8;
+  --color-header-text: #FFFFFF;
+  --color-header-link: rgba(255, 255, 255, 0.82);
+  --color-header-link-active: #FFFFFF;
+  --color-header-border: #1E40AF;
+  --color-header-btn-bg: rgba(255, 255, 255, 0.16);
+  --color-header-btn-hover: rgba(255, 255, 255, 0.26);
+  --color-header-btn-text: #FFFFFF;
+}
+
+/* 3. Oceanic Teal & Warm Coral */
+[data-theme="teal_coral"] {
+  color-scheme: light;
+  --color-canvas: #F2F9F8;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E3F1EE;
+  --color-border-hairline: #CBE3DF;
+  --color-border-strong: #A7CFC8;
+  --color-navy: #EA580C;
+  --color-navy-hover: #C2410C;
+  --color-navy-soft: #FFEDD5;
+  --color-on-navy: #FFFFFF;
+  --color-ink: #0F2524;
+  --color-ink-secondary: #345250;
+  --color-ink-muted: #4A6B68;
+  --color-emerald-brand: #0F766E;
+  --color-emerald-hover: #115E59;
+  --color-emerald-soft: #F0FDFA;
+  --color-emerald-border: #99F6E4;
+  --color-emerald-ink: #115E59;
+  --color-crimson-brand: #DC2626;
+  --color-crimson-soft: #FEF2F2;
+  --color-crimson-border: #FECACA;
+  --color-crimson-ink: #991B1B;
+  --color-amber-brand: #C2410C;
+  --color-amber-accent: #EA580C;
+  --color-amber-soft: #FFF7ED;
+  --color-amber-border: #FDBA74;
+  --color-amber-ink: #9A3412;
+  --color-header-bg: #0F766E;
+  --color-header-text: #FFFFFF;
+  --color-header-link: rgba(255, 255, 255, 0.84);
+  --color-header-link-active: #FFFFFF;
+  --color-header-border: #115E59;
+  --color-header-btn-bg: rgba(255, 255, 255, 0.16);
+  --color-header-btn-hover: rgba(255, 255, 255, 0.26);
+  --color-header-btn-text: #FFFFFF;
+}
+
+/* 4. Midnight Navy & Gold (Dark Mode) */
+[data-theme="midnight_gold"] {
+  color-scheme: dark;
+  --color-canvas: #0B1220;
+  --color-surface: #131D31;
+  --color-surface-muted: #1B2842;
+  --color-border-hairline: #24324D;
+  --color-border-strong: #334569;
+  --color-navy: #F59E0B;
+  --color-navy-hover: #D97706;
+  --color-navy-soft: rgba(245, 158, 11, 0.16);
+  --color-on-navy: #0B1220;
+  --color-ink: #F1F5F9;
+  --color-ink-secondary: #CBD5E1;
+  --color-ink-muted: #94A3B8;
+  --color-emerald-brand: #10B981;
+  --color-emerald-hover: #059669;
+  --color-emerald-soft: rgba(16, 185, 129, 0.15);
+  --color-emerald-border: rgba(52, 211, 153, 0.35);
+  --color-emerald-ink: #6EE7B7;
+  --color-crimson-brand: #F87171;
+  --color-crimson-soft: rgba(248, 113, 113, 0.14);
+  --color-crimson-border: rgba(248, 113, 113, 0.35);
+  --color-crimson-ink: #FCA5A5;
+  --color-amber-brand: #FBBF24;
+  --color-amber-accent: #F59E0B;
+  --color-amber-soft: rgba(251, 191, 36, 0.14);
+  --color-amber-border: rgba(251, 191, 36, 0.35);
+  --color-amber-ink: #FDE68A;
+  --color-header-bg: #0F182B;
+  --color-header-text: #F8FAFC;
+  --color-header-link: #94A3B8;
+  --color-header-link-active: #38BDF8;
+  --color-header-border: #24324D;
+  --color-header-btn-bg: #1B2842;
+  --color-header-btn-hover: #24324D;
+  --color-header-btn-text: #F1F5F9;
+}
+
+/* 5. Royal Indigo & Plum */
+[data-theme="royal_indigo"] {
+  color-scheme: light;
+  --color-canvas: #F6F4FC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #ECE8F8;
+  --color-border-hairline: #DFD8F2;
+  --color-border-strong: #C6B9E8;
+  --color-navy: #5B21B6;
+  --color-navy-hover: #4C1D95;
+  --color-navy-soft: #EDE9FE;
+  --color-on-navy: #FFFFFF;
+  --color-ink: #1E1B4B;
+  --color-ink-secondary: #433E68;
+  --color-ink-muted: #655F8C;
+  --color-emerald-brand: #059669;
+  --color-emerald-hover: #047857;
+  --color-emerald-soft: #ECFDF5;
+  --color-emerald-border: #6EE7B7;
+  --color-emerald-ink: #065F46;
+  --color-crimson-brand: #E11D48;
+  --color-crimson-soft: #FFF1F2;
+  --color-crimson-border: #FECDD3;
+  --color-crimson-ink: #9F1239;
+  --color-amber-brand: #B45309;
+  --color-amber-accent: #D97706;
+  --color-amber-soft: #FFFBEB;
+  --color-amber-border: #FDE68A;
+  --color-amber-ink: #92400E;
+  --color-header-bg: #4C1D95;
+  --color-header-text: #FFFFFF;
+  --color-header-link: rgba(255, 255, 255, 0.82);
+  --color-header-link-active: #FFFFFF;
+  --color-header-border: #3B0764;
+  --color-header-btn-bg: rgba(255, 255, 255, 0.16);
+  --color-header-btn-hover: rgba(255, 255, 255, 0.26);
+  --color-header-btn-text: #FFFFFF;
+}
+
+@layer base {
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-latin);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-feature-settings: "kern" 1, "liga" 1;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-data {
+    font-family: var(--font-mono-num);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
